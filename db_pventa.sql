@@ -14,6 +14,14 @@ CREATE TABLE categories (
     name VARCHAR(50) NOT NULL
 );
 
+INSERT INTO `kfe_db`.`categories` (`name`) VALUES ('Desayunos');
+INSERT INTO `kfe_db`.`categories` (`name`) VALUES ('Comidas');
+INSERT INTO `kfe_db`.`categories` (`name`) VALUES ('Bebidas Frias y Refrescos');
+INSERT INTO `kfe_db`.`categories` (`name`) VALUES ('Bollería y Repostería');
+INSERT INTO `kfe_db`.`categories` (`name`) VALUES ('Cafés');
+INSERT INTO `kfe_db`.`categories` (`name`) VALUES ('Tes e infuciones');
+INSERT INTO `kfe_db`.`categories` (`name`) VALUES ('De Temporada');
+
 CREATE TABLE products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -40,4 +48,4 @@ CREATE TABLE sale_details (
     unit_price DECIMAL(10,2),
     FOREIGN KEY (sale_id) REFERENCES sales(id),
     FOREIGN KEY (product_id) REFERENCES products(id)
-);
+);  

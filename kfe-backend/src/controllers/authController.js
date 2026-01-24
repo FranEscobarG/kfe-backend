@@ -33,17 +33,16 @@ exports.login = async (req, res) => {
 
         const user = rows[0];
 
-        // 2. Comparar contraseña hasheada
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
             return res.status(401).json({ message: "Contraseña incorrecta" });
         }
 
-        // 3. Generar JWT (Payload: id y role)
+        // Generamos JWT con el ID  de usuario y Rol
         const token = jwt.sign(
             { id: user.id, role: user.role },
             process.env.JWT_SECRET,
-            { expiresIn: '8h' } // El token expira en 8 horas
+            { expiresIn: '8h' } 
         );
 
         res.json({
