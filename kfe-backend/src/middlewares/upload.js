@@ -3,7 +3,7 @@ const path = require('path');
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, 'src/uploads/'); // Asegúrate de crear esta carpeta
+    cb(null, 'src/uploads/');
   },
   filename: (req, file, cb) => {
     const originalName = path.parse(file.originalname).name; // nombre original sin extención
