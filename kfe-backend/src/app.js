@@ -6,6 +6,7 @@ const path = require('path');
 const userRoutes = require('./routes/auth.routes');
 const productRoutes = require('./routes/product.routes');
 const saleRoutes = require('./routes/sale.routes')
+const dashboardRoutes = require('./routes/dashboard.routes')
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use('uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api/auth', userRoutes);
 app.use('/api/products', productRoutes)
 app.use('/api/sales', saleRoutes)
+app.use('/api/dashboard', dashboardRoutes)
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {

@@ -6,7 +6,7 @@ const verifyToken = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token.split(" ")[1], process.env.JWT_SECRET);
-    req.user = decoded;
+    req.user = decoded; // guardo el contenido del token para despues saber si es admin o empleado
     next();
   } catch (error) {
     res.status(401).json({ message: "Token inválido. Error:" + error });
