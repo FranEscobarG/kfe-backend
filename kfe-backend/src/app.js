@@ -14,7 +14,7 @@ app.use(cors());
 app.use(express.json());
 
 // Para mandar imagenes
-app.use('uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Rutas 
 app.use('/api/auth', userRoutes);

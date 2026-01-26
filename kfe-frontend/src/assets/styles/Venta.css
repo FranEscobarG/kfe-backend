@@ -1,0 +1,168 @@
+/* Estructura General */
+.venta-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f6;
+}
+
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #bfdbfe; /* Azul claro de la imagen */
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-logo {
+    color: #ea580c;
+    font-weight: 900;
+    font-size: 1.8rem;
+    font-style: italic;
+    margin-right: 2rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #374151;
+    font-weight: bold;
+}
+
+.logout-btn {
+    background: none;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-login {
+    text-decoration: none;
+    color: #001ac5;
+    font-size: 0.9rem;
+}
+
+/* Grid de Productos (Izquierda) */
+.product-section {
+    width: 66.6%;
+    padding: 2rem;
+    overflow-y: auto;
+    background-color: white;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20%, 1fr));
+    gap: 1.5rem;
+}
+
+.product-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.product-image-placeholder {
+    height: 150px;
+    background-color: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-info {
+    padding: 0.8rem;
+}
+
+/* Panel de Venta (Derecha) */
+.sales-panel {
+    width: 33.3%;
+    background-color: #e5e7eb; /* Gris claro de la maqueta */
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 2px solid #d1d5db;
+}
+
+.sales-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: white;
+}
+
+.sales-table th {
+    background-color: #f9fafb;
+    border-bottom: 2px solid #374151;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.qty-input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Footer de Venta */
+.sales-footer {
+    border-top: 2px solid #9ca3af;
+    padding-top: 1.5rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-pagar {
+    flex: 1;
+    background-color: #22c55e;
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-cancelar {
+    flex: 1;
+    background-color: #ef4444;
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
