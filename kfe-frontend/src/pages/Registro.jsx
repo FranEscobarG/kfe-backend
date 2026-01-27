@@ -19,10 +19,20 @@ const Registro = () => {
         e.preventDefault();
         try {
             const res = await api.post('/auth/register', userData);
-            alert(res.data.message);
+            await Swal.fire({
+                icon: 'success',
+                title: 'Usuario Creado',
+                text: res.data.message,
+                confirmButtonColor: '#2563eb'
+            });
             navigate('/'); // Redirigir al login
         } catch (error) {
-            alert("Error al registrar: " + (error.response?.data?.message || "Intente de nuevo"));
+            Swal.fire({
+                icon: 'error',
+                title: 'No se pudo registrar',
+                text: error.response?.data?.message || "Intente de nuevo",
+                confirmButtonColor: '#2563eb'
+            });
         }
     };
 

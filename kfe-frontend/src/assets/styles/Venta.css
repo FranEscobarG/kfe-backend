@@ -15,7 +15,7 @@
 
 /* Navbar */
 .navbar {
-    background-color: #bfdbfe; /* Azul claro de la imagen */
+    background-color: #bfdbfe; 
     padding: 1rem 2rem;
     display: flex;
     justify-content: space-between;
@@ -28,12 +28,12 @@
     font-weight: 900;
     font-size: 1.8rem;
     font-style: italic;
-    margin-right: 2rem;
+    margin-right: 3rem;
 }
 
 .nav-links {
     display: flex;
-    gap: 1.5rem;
+    gap: 3rem;
 }
 
 .nav-links a {
@@ -49,10 +49,10 @@
     cursor: pointer;
 }
 
-.btn-login {
+.logout-link {
     text-decoration: none;
-    color: #001ac5;
-    font-size: 0.9rem;
+    color: #ff1414;
+    font-size: 1rem;
 }
 
 /* Grid de Productos (Izquierda) */
@@ -65,7 +65,7 @@
 
 .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(20%, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(16%, 1fr));
     gap: 1.5rem;
 }
 
@@ -84,7 +84,6 @@
 
 .product-image-placeholder {
     height: 150px;
-    background-color: #e5e7eb;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -97,8 +96,8 @@
 /* Panel de Venta (Derecha) */
 .sales-panel {
     width: 33.3%;
-    background-color: #e5e7eb; /* Gris claro de la maqueta */
-    padding: 2rem;
+    background-color: #eff2f8; /* Gris claro de la maqueta */
+    padding: 1.8rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -122,7 +121,8 @@
 .qty-input {
     width: 50px;
     text-align: center;
-    border: 1px solid #ccc;
+    font-size: 0.9rem;
+    border: 1px solid #ececec;
     border-radius: 4px;
 }
 
@@ -137,12 +137,13 @@
     justify-content: space-between;
     font-size: 1.5rem;
     font-weight: bold;
-    margin-bottom: 1rem;
+    margin-bottom: 0.8rem;
 }
 
 .action-buttons {
     display: flex;
     gap: 1rem;
+    margin-top: 1rem;
 }
 
 .btn-pagar {
@@ -151,8 +152,9 @@
     color: white;
     padding: 1rem;
     border: none;
-    border-radius: 4px;
+    border-radius: 0.8rem;
     font-weight: bold;
+    font-size: 1rem;
     cursor: pointer;
 }
 
@@ -162,7 +164,8 @@
     color: white;
     padding: 1rem;
     border: none;
-    border-radius: 4px;
+    border-radius: 0.8rem;
     font-weight: bold;
+    font-size: 1rem;
     cursor: pointer;
 }

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Swal from 'sweetalert2';
 import api from '../api/axios';
 import Navbar from '../components/organism/NavBar';
 import '../assets/styles/Inventario.css';
@@ -77,20 +78,38 @@ const Inventario = () => {
         try {
             if (editingProduct) {
                 await api.put(`/products/${editingProduct.id}`, data);
+                Swal.fire({ icon: 'success', title: 'Actualizado', text: 'Producto editado correctamente', timer: 1500, showConfirmButton: false });
             } else {
                 await api.post('/products', data);
+                Swal.fire({ icon: 'success', title: 'Guardado', text: 'Nuevo producto registrado éxitosamente', timer: 1500, showConfirmButton: false });
             }
             setIsModalOpen(false);
             fetchProducts();
         } catch (error) {
-            alert("Error al guardar el producto");
+            Swal.fire('Error', 'Hubo un problema al guardar los cambios', 'error');
         }
     };
 
     const handleDelete = async (id) => {
-        if (window.confirm("¿Seguro que deseas eliminar este producto?")) {
-            await api.delete(`/products/${id}`);
-            fetchProducts();
+        const result = await Swal.fire({
+            title: '¿Eliminar producto?',
+            text: "Esta acción no se puede deshacer",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Sí, borrar',
+            cancelButtonText: 'Cancelar'
+        });
+
+        if (result.isConfirmed) {
+            try {
+                await api.delete(`/products/${id}`);
+                fetchProducts();
+                Swal.fire('Eliminado', 'El producto ha sido quitado del inventario.', 'success');
+            } catch (error) {
+                Swal.fire('Error', 'No se pudo eliminar el producto.', 'error');
+            }
         }
     };
 

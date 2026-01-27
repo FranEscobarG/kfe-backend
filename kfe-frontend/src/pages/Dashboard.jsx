@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import api from '../api/axios';
 import Navbar from '../components/organism/NavBar';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
@@ -26,7 +26,7 @@ const Dashboard = () => {
             const resTop = await api.get('/dashboard/top-3');
             setTop3(resTop.data);
 
-            // 3. Stats para gráfica
+            // 3. Datos para gráficar
             const resStats = await api.get('/dashboard/product-stats');
             setProductStats(resStats.data);
 
@@ -49,7 +49,6 @@ const Dashboard = () => {
                 <h1 style={{marginBottom: '20px'}}>Módulo Gerencial</h1>
 
                 <div className="dashboard-grid">
-                    {/* IZQUIERDA: Rango de Fechas */}
                     <div className="dashboard-card">
                         <h3>Ventas por Rango</h3>
                         <div className="date-inputs">
@@ -65,7 +64,6 @@ const Dashboard = () => {
                         </ul>
                     </div>
 
-                    {/* CENTRO: Top 3 */}
                     <div className="dashboard-card" style={{textAlign: 'center'}}>
                         <h3>🏆 Top 3 Productos</h3>
                         <div style={{marginTop: '20px'}}>
@@ -78,17 +76,29 @@ const Dashboard = () => {
                         </div>
                     </div>
 
-                    {/* DERECHA: Gráfica */}
-                    <div className="dashboard-card">
+                    <div className="dashboard-card chart">
                         <h3>Ventas por Producto</h3>
-                        <div style={{ width: '100%', height: 300 }}>
-                            <ResponsiveContainer>
-                                <BarChart data={productStats}>
-                                    <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="name" hide />
+                        <div style={{ width: '100%', height: 350, minWidth: 0 }}> 
+                            <ResponsiveContainer width="100%" height="100%">
+                                <BarChart 
+                                    data={productStats} 
+                                    margin={{ top: 10, right: 20, left: 0 }} // Aumentamos bottom para los nombres
+                                >
+                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                                    <XAxis 
+                                        dataKey="name" 
+                                        interval={0} 
+                                        angle={-90} 
+                                        textAnchor="end" 
+                                        height={80} 
+                                        style={{ fontSize: '0.8rem', fontWeight: 'bold' }}
+                                    />
                                     <YAxis />
-                                    <Tooltip />
-                                    <Bar dataKey="units_sold" fill="#ea580c" name="Unidades Vendidas" />
+                                    <Tooltip 
+                                        cursor={{fill: '#f3f4f6'}}
+                                        contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                                    />
+                                    <Bar dataKey="units_sold" fill="#ea580c" name="Unidades Vendidas" radius={[4, 4, 0, 0]} />
                                 </BarChart>
                             </ResponsiveContainer>
                         </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import Swal from 'sweetalert2';
 import api from '../api/axios';
 import '../assets/styles/Auth.css';
 
@@ -19,10 +20,21 @@ const Login = () => {
             localStorage.setItem('token', res.data.token);
             localStorage.setItem('user', JSON.stringify(res.data.user));
             
-            alert(res.data.message);
-            navigate('/vender'); // Redirigir a la vista principal
+            Swal.fire({
+                icon: 'success',
+                title: '¡Bienvenido!',
+                text: res.data.message,
+                timer: 2000,
+                showConfirmButton: false
+            });
+            navigate('/vender'); 
         } catch (error) {
-            alert("Error: " + (error.response?.data?.message || "Credenciales inválidas"));
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de acceso',
+                text: error.response?.data?.message || "Credenciales inválidas",
+                confirmButtonColor: '#2563eb'
+            });
         }
     };
 

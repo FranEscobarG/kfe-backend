@@ -24,7 +24,7 @@ const Navbar = () => {
         </div>
       </div>
       <button className="logout-btn">
-        <Link className='btn-login' to="/">Iniciar Sesión</Link>
+        <Link className='logout-link' to="/">Cerar Sesión</Link>
       </button>
     </nav>
   );

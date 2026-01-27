@@ -6,9 +6,10 @@
 
 .dashboard-grid {
     display: flex;
-    gap: 20px;
+    gap: 1.3rem;
     margin-bottom: 30px;
     flex-wrap: wrap;
+    width: 100%;
 }
 
 .dashboard-card {
@@ -16,8 +17,18 @@
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    flex: 1;
-    min-width: 300px;
+    /* flex: 1; */
+    min-width: 26%;
+}
+
+.dashboard-grid h3 {
+    color: #77a5de;
+    margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+}
+
+.dashboard-card.chart {
+    min-width: 45% !important;
 }
 
 .history-section {
@@ -25,6 +36,11 @@
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.history-section h3 {
+    font-size: 1.2rem;
+    color: #77a5de;
 }
 
 .history-table {
@@ -50,12 +66,14 @@
 
 .date-inputs {
     display: flex;
-    gap: 10px;
+    justify-content: space-between;
     margin-bottom: 15px;
 }
 
 .date-inputs input {
     padding: 5px;
-    border: 1px solid #ccc;
+    border: 1px solid #c5cbdf;
     border-radius: 4px;
+    font-size: 0.9rem;
+    width: 45%;
 }
